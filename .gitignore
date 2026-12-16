@@ -1,0 +1,23 @@
+# lab data stays out of the repo
+*.xlsx
+
+__pycache__/
+~$*
+*_extracted_*/
+*_backup_*.xlsx
+*_extract_report.txt
+
+# portable Python built by build_runtime.py (large binaries, rebuilt on demand)
+installer/support/runtime/
+# holds the developer machine paths; the installer writes each computer its own
+dist/config.json
+
+# generated knowledge-graph build artifact (graphify skill), regenerate with /graphify .
+graphify-out/
+
+# Gaussian/ORCA files copied for testing, and the reports the tools write next to workbooks
+*.log
+*.inp
+*.out
+orca_test/
+*_report.txt

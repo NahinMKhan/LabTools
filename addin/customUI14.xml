@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="labToolsTab" label="Lab Tools">
+        <group id="labToolsGaussian" label="Extract Data into the Sheet">
+          <button id="labToolsExtract" label="Extract Data" size="large" imageMso="RefreshAll"
+                  supertip="Fill the active sheet's rows marked si or energy in column C: DFT energies from the Gaussian .log files, and for si rows CCSD(T) energies from the ORCA _orca.out files."
+                  onAction="Ribbon_ExtractData"/>
+          <button id="labToolsFolder" label="Log Folder" size="large" imageMso="FileOpen"
+                  supertip="Choose the folder that holds this workbook's Gaussian .log files (its subfolders are searched too)."
+                  onAction="Ribbon_ChangeLogFolder"/>
+          <button id="labToolsReport" label="Extract Report" size="large" imageMso="FileDocumentInspect"
+                  supertip="Open the report from the last Extract Data run on this sheet."
+                  onAction="Ribbon_OpenLastReport"/>
+        </group>
+        <group id="labToolsOrca" label="ORCA Inputs">
+          <button id="labToolsOrcaInputs" label="Make ORCA Inputs" size="large" imageMso="FileNew"
+                  supertip="Write a DLPNO-CCSD(T) input (_orca.inp) for each si row of the active sheet, from its Gaussian log, into the ORCA folder. Existing inputs are never replaced."
+                  onAction="Ribbon_MakeOrcaInputs"/>
+          <button id="labToolsOrcaFolder" label="ORCA Folder" size="large" imageMso="NewFolder"
+                  supertip="Choose where this workbook's ORCA inputs go. An Orca folder (with Output inside for ORCA's results) is made there; Extract Data also reads the results from it."
+                  onAction="Ribbon_ChangeOrcaFolder"/>
+          <button id="labToolsOrcaReport" label="ORCA Report" size="large" imageMso="FileDocumentInspect"
+                  supertip="Open the report from the last Make ORCA Inputs run on this sheet."
+                  onAction="Ribbon_OpenOrcaReport"/>
+        </group>
+        <group id="labToolsAp" label="AP (spin projection)">
+          <button id="labToolsApInputs" label="Make AP Inputs" size="large" imageMso="FileNew"
+                  supertip="Make name_AP.xlsx, a copy of this workbook with the two yellow rows (name_1_3 and AP) added under every structure of the active sheet that needs AP (marked si, a singlet, S**2 before above 0), and write their triplet single-point inputs (_1_3.gjf) into a new or chosen folder. This workbook is not changed."
+                  onAction="Ribbon_MakeApInputs"/>
+          <button id="labToolsExtractAp" label="Extract AP" size="large" imageMso="RefreshAll"
+                  supertip="Fill the yellow name_1_3 and AP rows of the open workbook (the _AP copy from Make AP Inputs) from the _1_3.log results, and save it."
+                  onAction="Ribbon_ExtractAp"/>
+          <button id="labToolsApReport" label="AP Report" size="large" imageMso="FileDocumentInspect"
+                  supertip="Open the report from the last Make AP Inputs run on this sheet."
+                  onAction="Ribbon_OpenApReport"/>
+        </group>
+        <group id="labToolsSi" label="Paper">
+          <button id="labToolsSiTables" label="Make SI Tables" size="large" imageMso="TableInsert"
+                  supertip="Write the Supporting Information of the active sheet as a Word file next to the workbook: every si row in the sheet's order, numbered 1, 2, 3 ..., with its column B title, optimized geometry and thermochemistry from its log; or add them at the end of an existing Word file. The workbook is not changed."
+                  onAction="Ribbon_MakeSiTables"/>
+        </group>
+        <group id="labToolsGaussViewGroup" label="GaussView">
+          <toggleButton id="labToolsGaussView" label="Open in GaussView" size="large" imageMso="HyperlinkInsert"
+                  supertip="While this is on, double-click a file name in column A to open its .log (from this workbook's log folder) in GaussView. Click again to turn it off and edit column A normally."
+                  onAction="Ribbon_GaussViewMode"/>
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
